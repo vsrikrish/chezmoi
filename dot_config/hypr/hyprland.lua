@@ -325,6 +325,13 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Open launcher
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call launcher toggle"), { description = "App launcher" })
 
+-- Resize windows
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle"}))
+hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle"}))
+hl.bind("SUPER + CTRL + right", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
+hl.bind("SUPER + CTRL + left", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
+hl.bind("SUPER + CTRL + up", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
+hl.bind("SUPER + CTRL + down", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----

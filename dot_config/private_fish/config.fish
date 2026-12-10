@@ -8,9 +8,6 @@ end
 # Print a new line after any command
 source ~/.config/fish/functions/postexec_newline.fish
 
-# Setup brew
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
 # `ls` → `exa` abbreviation
 # Requires `brew install exa`
 if type -q eza
