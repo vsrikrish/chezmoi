@@ -28,9 +28,14 @@
     "save": "current"
   },
   {
-    "label": "Open PDF in Skim",
+    "label": "Open PDF",
+    {{ if eq .chezmoi.os "darwin" -}}
     "command": "open",
     "args": ["-a", "Skim", "$ZED_DIRNAME/$ZED_STEM.pdf"],
+    {{- else -}}
+    "command": "xdg-open",
+    "args": ["$ZED_DIRNAME/$ZED_STEM.pdf"],
+    {{- end }}
     "reveal": "never"
   },
   {
