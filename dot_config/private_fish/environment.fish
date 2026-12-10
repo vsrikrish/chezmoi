@@ -1,5 +1,3 @@
-fish_add_path -g ~/.local/bin
-
 switch (uname)
     case Darwin
         # Homebrew
@@ -23,12 +21,19 @@ switch (uname)
         # Java
         set -gx JAVA_HOME /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
         fish_add_path -g $JAVA_HOME/bin
+
+	set -gx EDITOR 'zed --wait'
+
+   case Linux
+	abbr -a zed zeditor
+	set -gx EDITOR 'zeditor --wait'
 end
+
+fish_add_path -g ~/.local/bin
 
 set -gx JULIA_PROJECT @.
 set -gx JULIA_NUM_THREADS auto
 
 set -gx EZA_CONFIG_DIR /Users/vs498/.config/eza/theme.yml
-set -gx EDITOR 'zed --wait'
 set -gx VISUAL $EDITOR
 set -gx LOCAL_NOTEBOOK_DEV 1
