@@ -33,3 +33,8 @@ fzf --fish | source
 zoxide init fish | source
 direnv hook fish | source
 starship init fish | source
+
+# Added by LM Studio CLI (lms)
+set -gx PATH $PATH /home/vivek/.lmstudio/bin
+# End of LM Studio CLI section
+

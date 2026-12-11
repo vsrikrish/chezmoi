@@ -42,7 +42,7 @@ local menu        = "hyprlauncher"
 
 -------------------
 ---- AUTOSTART ----
--------------------
+----------------
 
 -- See https://wiki.hypr.land/configuring/core/autostart/
 
@@ -54,6 +54,10 @@ hl.on("hyprland.start", function ()
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
     hl.exec_cmd("qs -c noctalia-shell")
+    hl.exec_cmd("vivaldi", { workspace = "3" })
+    hl.exec_cmd("lm-studio", { workspace = "5" })
+    hl.exec_cmd("zed", { workspace = "2" })
+    hl.exec_cmd("steam", { workspace = "4" })
 end)
 
 
@@ -248,6 +252,7 @@ hl.config({
 
         touchpad = {
             natural_scroll = true,
+            scroll_factor = 0.8,
         },
     },
 })
@@ -381,4 +386,15 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+})
+
+-- Pickers and popups should float
+hl.window_rule({ name = "float-pickers", match = { class = "^(pavucontrol|blueman-manager|org.kde.polkit-kde-authentication-agent-1)$" }, float = true })
+hl.window_rule({ name = "steam-friends", match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
+
+-- Slow chromium scrolling
+hl.window_rule({
+    name = "slow-chromium-scroll",
+    match = { class = "^(vivaldi-stable|LM Studio|steam)$" },
+    scroll_touchpad = 0.3,
 })
