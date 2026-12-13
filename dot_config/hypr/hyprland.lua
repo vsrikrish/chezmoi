@@ -389,7 +389,14 @@ hl.window_rule({
 })
 
 -- Pickers and popups should float
-hl.window_rule({ name = "float-pickers", match = { class = "^(pavucontrol|blueman-manager|org.kde.polkit-kde-authentication-agent-1)$" }, float = true })
+-- (pavucontrol 6+ reports class org.pulseaudio.pavucontrol; check classes with `hyprctl clients`)
+hl.window_rule({ name = "float-pickers", match = { class = "^(org.pulseaudio.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|org.kde.polkit-kde-authentication-agent-1)$" }, float = true })
+
+-- Settings / preferences windows should float.
+-- Exact titles only, so browser tabs or terminals that merely mention "settings" stay tiled.
+hl.window_rule({ name = "float-settings", match = { title = "^(Settings|Preferences)$" }, float = true })
+-- Apps whose settings window is titled "<App> Settings" (e.g. "Zotero Settings", "Steam Settings")
+hl.window_rule({ name = "float-app-settings", match = { class = "^(Zotero|steam)$", title = "^(.+ )?(Settings|Preferences)$" }, float = true })
 hl.window_rule({ name = "steam-friends", match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
 
 -- Slow chromium scrolling
