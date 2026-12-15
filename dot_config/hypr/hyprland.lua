@@ -49,15 +49,32 @@ local menu        = "hyprlauncher"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
+-- Send autostarted apps to their workspaces by window class. Exec rules
+-- (hl.exec_cmd(cmd, { workspace = ... })) only place the first window of a launch
+-- and lapse after 1-2 minutes, which misses Steam's updater-then-main window and
+-- slow starters. These rules run for the first 5 minutes after login only, so
+-- windows opened later go wherever you open them.
+local autostartWorkspaceRules = {
+    hl.window_rule({ name = "autostart-zed",      match = { class = "^dev\\.zed\\.Zed$" },  workspace = "2 silent", enabled = false }),
+    hl.window_rule({ name = "autostart-vivaldi",  match = { class = "^vivaldi-stable$" },   workspace = "3 silent", enabled = false }),
+    hl.window_rule({ name = "autostart-steam",    match = { class = "^steam$" },            workspace = "4 silent", enabled = false }),
+    hl.window_rule({ name = "autostart-lmstudio", match = { class = "(?i)^lm[- ]?studio$" }, workspace = "5 silent", enabled = false }),
+}
+
 hl.on("hyprland.start", function ()
+    for _, rule in ipairs(autostartWorkspaceRules) do rule:set_enabled(true) end
+    hl.timer(function ()
+        for _, rule in ipairs(autostartWorkspaceRules) do rule:set_enabled(false) end
+    end, { timeout = 5 * 60 * 1000, type = "oneshot" })
+
     hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
-    hl.exec_cmd("qs -c noctalia-shell")
-    hl.exec_cmd("vivaldi", { workspace = "3" })
-    hl.exec_cmd("lm-studio", { workspace = "5" })
-    hl.exec_cmd("zed", { workspace = "2" })
-    hl.exec_cmd("steam", { workspace = "4" })
+    hl.exec_cmd("noctalia")
+    hl.exec_cmd("vivaldi")
+    hl.exec_cmd("lm-studio")
+    hl.exec_cmd("zeditor")
+    hl.exec_cmd("steam")
 end)
 
 
@@ -329,7 +346,7 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 -- Open launcher
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call launcher toggle"), { description = "App launcher" })
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"), { description = "App launcher" })
 
 -- Resize windows
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle"}))
